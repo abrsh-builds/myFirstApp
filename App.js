@@ -1,7 +1,36 @@
+import { useEffect, useState } from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
+import FocusTime from "./components/FocusTime";
 export default function App() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+  const [selectedTask, setSelectedTask] = useState("");
+  const [swithScreen, setSwitchScreen] = useState(false);
+
+  const changeScreen = () => {
+    setSwitchScreen((prev) => !prev);
+  };
+  const addTask = () => {
+    const trimmed = task.trim();
+    if (trimmed.length > 0) {
+      setTasks((prev) => [...prev, trimmed]);
+      setTask("");
+      setSelectedTask(trimmed);
+    }
+  };
+
+  if (swithScreen) {
+    return (
+      <FocusTime
+        focusTask={selectedTask}
+        onBack={changeScreen}
+        selectedTask={selectedTask}
+      />
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.InputContainer}>
@@ -9,25 +38,42 @@ export default function App() {
           style={styles.Input}
           mode="outlined"
           placeholder="what would you like to focus..."
+          value={task}
+          onChangeText={(text) => setTask(text)}
         />
-        <TouchableOpacity style={styles.fabButton}>
+        <TouchableOpacity
+          style={styles.fabButton}
+          onPress={() => {
+            addTask();
+            changeScreen();
+          }}
+        >
           <Text style={styles.fabText}>+</Text>
         </TouchableOpacity>
       </View>
       <View style={styles.focusedTasks}>
         <Text style={styles.focusTitle}>Things we've focused on </Text>
+        {tasks.map((task, index) => {
+          return (
+            <Text key={index} style={styles.taskText}>
+              {task}
+            </Text>
+          );
+        })}
       </View>
-      <View>
-        <Text style={styles.list}>1. Learn JS basics </Text>
-        <Text style={styles.list}>2. Learn react native </Text>
-      </View>
+      <View></View>
     </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#1c15a7c6",
+    backgroundColor: "#252250",
+  },
+  taskText: {
+    fontWeight: "semibold",
+    fontSize: 18,
+    color: "white",
   },
 
   InputContainer: {

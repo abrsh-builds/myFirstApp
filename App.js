@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
@@ -22,13 +22,7 @@ export default function App() {
   };
 
   if (swithScreen) {
-    return (
-      <FocusTime
-        focusTask={selectedTask}
-        onBack={changeScreen}
-        selectedTask={selectedTask}
-      />
-    );
+    return <FocusTime onBack={changeScreen} selectedTask={selectedTask} />;
   }
 
   return (
@@ -53,13 +47,15 @@ export default function App() {
       </View>
       <View style={styles.focusedTasks}>
         <Text style={styles.focusTitle}>Things we've focused on </Text>
-        {tasks.map((task, index) => {
-          return (
-            <Text key={index} style={styles.taskText}>
-              {task}
-            </Text>
-          );
-        })}
+        <View style={styles.taskContainer}>
+          {tasks.map((task, index) => {
+            return (
+              <Text key={index} style={styles.taskText}>
+                {index + 1}. {task}
+              </Text>
+            );
+          })}
+        </View>
       </View>
       <View></View>
     </SafeAreaView>
@@ -70,7 +66,14 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#252250",
   },
+  taskContainer: {
+    marginLeft: 40,
+    marginTop: 15,
+    display: "flex",
+    alignItems: "left",
+  },
   taskText: {
+    marginRight: 30,
     fontWeight: "semibold",
     fontSize: 18,
     color: "white",

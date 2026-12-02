@@ -1,23 +1,38 @@
 import { useState, useEffect } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function FocusTime({ focusTask, onBack, selectedTask }) {
-  const times = [600, 900, 1200];
+export default function FocusTime({ onBack, selectedTask }) {
+  const times = [5, 900, 1200];
   const [isRunning, setIsRunning] = useState(false);
-  const [selectedTime, setSelectedTime] = useState(null);
+  const [selectedTime, setSelectedTime] = useState(600);
   const timeFormat = (times) => {
     const minutes = Math.floor(times / 60);
     const seconds = Math.floor(times % 60);
-    return `${minutes}: ${seconds < 10 ? "0" : ""}${seconds}`;
+    return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
+  //setIntrval(), setTimeout()
 
-  useEffect(() => {});
+  useEffect(() => {
+    let intervalId = null;
+    if (isRunning) {
+      intervalId = setInterval(() => {
+        if (selectedTime > 0) {
+          setSelectedTime((prev) => prev - 1);
+        } else if (selectedTime === 0) {
+          setIsRunning(false);
+          Alert.alert(`You have sucessfully focused on ${selectedTask}`);
+        }
+      }, 1000);
+    }
+
+    return () => clearInterval(intervalId);
+  }, [isRunning, selectedTime]);
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.timerText}>{timeFormat(times[0])}</Text>
-      <Text style={styles.subtitle}>Focusing on</Text>
+      <Text style={styles.timerText}>{timeFormat(selectedTime)}</Text>
+      <Text style={styles.subtitle}>Focusing on:</Text>
       <Text style={styles.focusTask}>{selectedTask}</Text>
       <View
         style={{
@@ -32,9 +47,16 @@ export default function FocusTime({ focusTask, onBack, selectedTask }) {
           const minutes = Math.floor(times / 60);
           const seconds = Math.floor(times % 60);
           return (
-            <TouchableOpacity key={index} style={styles.timeManagers}>
+            <TouchableOpacity
+              key={index}
+              style={styles.timeManagers}
+              onPress={() => {
+                setSelectedTime(times);
+                setIsRunning(false);
+              }}
+            >
               <Text style={{ color: "white", fontSize: 20 }}>
-                {minutes}: {seconds < 10 ? "0" : ""}
+                {minutes}:{seconds < 10 ? "0" : ""}
                 {seconds}
               </Text>
             </TouchableOpacity>
@@ -42,8 +64,11 @@ export default function FocusTime({ focusTask, onBack, selectedTask }) {
         })}
       </View>
 
-      <TouchableOpacity style={styles.startBtn}>
-        <Text style={styles.startBtnText}>Start</Text>
+      <TouchableOpacity
+        style={styles.startBtn}
+        onPress={() => setIsRunning((prev) => !prev)}
+      >
+        <Text style={styles.startBtnText}>{isRunning ? "Stop" : "Start"}</Text>
       </TouchableOpacity>
       <TouchableOpacity onPress={onBack} style={styles.backBtn}>
         <Text style={styles.backBtnText}>Back</Text>
@@ -66,9 +91,9 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     marginVertical: 20,
-    fontSize: 18,
+    fontSize: 15,
     color: "white",
-    fontWeight: 600,
+    fontWeight: 350,
   },
   focusTask: {
     fontSize: 30,
@@ -83,8 +108,8 @@ const styles = StyleSheet.create({
     margin: 35,
   },
   timeManagers: {
-    height: 100,
-    width: 100,
+    height: 90,
+    width: 90,
     borderRadius: 50,
     backgroundColor: "transparent",
     borderWidth: 2,
@@ -93,8 +118,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   startBtn: {
-    height: 180,
-    width: 180,
+    height: 150,
+    width: 150,
     fontSize: 70,
     borderRadius: "50%",
     backgroundColor: "transparent",
@@ -110,10 +135,10 @@ const styles = StyleSheet.create({
   },
 
   backBtn: {
-    height: 90,
-    width: 90,
+    height: 45,
+    width: 85,
     fontSize: 70,
-    borderRadius: "50%",
+    borderRadius: 15,
     backgroundColor: "transparent",
     borderWidth: 2,
     borderColor: "white",

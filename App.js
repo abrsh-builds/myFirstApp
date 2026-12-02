@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
 import FocusTime from "./components/FocusTime";
+import Toast from "react-native-toast-message";
 export default function App() {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
@@ -21,44 +22,45 @@ export default function App() {
     }
   };
 
-  if (swithScreen) {
-    return <FocusTime onBack={changeScreen} selectedTask={selectedTask} />;
-  }
-
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.InputContainer}>
-        <TextInput
-          style={styles.Input}
-          mode="outlined"
-          placeholder="what would you like to focus..."
-          value={task}
-          onChangeText={(text) => setTask(text)}
-        />
-        <TouchableOpacity
-          style={styles.fabButton}
-          onPress={() => {
-            addTask();
-            changeScreen();
-          }}
-        >
-          <Text style={styles.fabText}>+</Text>
-        </TouchableOpacity>
-      </View>
-      <View style={styles.focusedTasks}>
-        <Text style={styles.focusTitle}>Things we've focused on </Text>
-        <View style={styles.taskContainer}>
-          {tasks.map((task, index) => {
-            return (
-              <Text key={index} style={styles.taskText}>
-                {index + 1}. {task}
-              </Text>
-            );
-          })}
-        </View>
-      </View>
-      <View></View>
-    </SafeAreaView>
+    <>
+      {swithScreen ? (
+        <FocusTime onBack={changeScreen} selectedTask={selectedTask} />
+      ) : (
+        <SafeAreaView style={styles.container}>
+          <View style={styles.InputContainer}>
+            <TextInput
+              style={styles.Input}
+              mode="outlined"
+              placeholder="what would you like to focus..."
+              value={task}
+              onChangeText={(text) => setTask(text)}
+            />
+            <TouchableOpacity
+              style={styles.fabButton}
+              onPress={() => {
+                addTask();
+                changeScreen();
+              }}
+            >
+              <Text style={styles.fabText}>+</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.focusedTasks}>
+            <Text style={styles.focusTitle}>Things we've focused on </Text>
+            <View style={styles.taskContainer}>
+              {tasks.map((task, index) => (
+                <Text key={index} style={styles.taskText}>
+                  {index + 1}. {task}
+                </Text>
+              ))}
+            </View>
+          </View>
+        </SafeAreaView>
+      )}
+
+      <Toast />
+    </>
   );
 }
 const styles = StyleSheet.create({

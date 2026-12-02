@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 
 export default function FocusTime({ onBack, selectedTask }) {
-  const times = [5, 900, 1200];
+  const times = [, 900, 1200];
   const [isRunning, setIsRunning] = useState(false);
   const [selectedTime, setSelectedTime] = useState(600);
   const timeFormat = (times) => {
@@ -11,6 +12,15 @@ export default function FocusTime({ onBack, selectedTask }) {
     const seconds = Math.floor(times % 60);
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
+  function handleEndOfTask() {
+    Toast.show({
+      type: "info", // Built-in options: 'success', 'error', 'info'
+      text1: "Task Completed!",
+      text2: "Your have succesfully focused on your task.",
+      position: "top", // 'top' or 'bottom'
+      visibilityTime: 3000, // Duration in milliseconds
+    });
+  }
   //setIntrval(), setTimeout()
 
   useEffect(() => {
@@ -21,7 +31,7 @@ export default function FocusTime({ onBack, selectedTask }) {
           setSelectedTime((prev) => prev - 1);
         } else if (selectedTime === 0) {
           setIsRunning(false);
-          Alert.alert(`You have sucessfully focused on ${selectedTask}`);
+          handleEndOfTask();
         }
       }, 1000);
     }
@@ -66,7 +76,12 @@ export default function FocusTime({ onBack, selectedTask }) {
 
       <TouchableOpacity
         style={styles.startBtn}
-        onPress={() => setIsRunning((prev) => !prev)}
+        onPress={() => {
+          if (selectedTime === 0) {
+            return;
+          }
+          setIsRunning((prev) => !prev);
+        }}
       >
         <Text style={styles.startBtnText}>{isRunning ? "Stop" : "Start"}</Text>
       </TouchableOpacity>

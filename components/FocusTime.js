@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 
 export default function FocusTime({ onBack, selectedTask }) {
-  const times = [, 900, 1200];
+  const times = [1, 900, 1200];
   const [isRunning, setIsRunning] = useState(false);
   const [selectedTime, setSelectedTime] = useState(600);
   const timeFormat = (times) => {
@@ -12,15 +12,19 @@ export default function FocusTime({ onBack, selectedTask }) {
     const seconds = Math.floor(times % 60);
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
-  function handleEndOfTask() {
+  const ShowToastMessage = () => {
     Toast.show({
+      swipeable: true,
       type: "info", // Built-in options: 'success', 'error', 'info'
       text1: "Task Completed!",
       text2: "Your have succesfully focused on your task.",
-      position: "top", // 'top' or 'bottom'
-      visibilityTime: 3000, // Duration in milliseconds
+      position: "bottom", // 'top' or 'bottom'
+      visibilityTime: 5000, // Duration in milliseconds
+      onPress: () => {
+        Alert.alert("toast message clicked");
+      },
     });
-  }
+  };
   //setIntrval(), setTimeout()
 
   useEffect(() => {
@@ -31,7 +35,7 @@ export default function FocusTime({ onBack, selectedTask }) {
           setSelectedTime((prev) => prev - 1);
         } else if (selectedTime === 0) {
           setIsRunning(false);
-          handleEndOfTask();
+          ShowToastMessage();
         }
       }, 1000);
     }

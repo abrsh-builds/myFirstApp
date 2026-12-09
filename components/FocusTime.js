@@ -18,7 +18,7 @@ export default function FocusTime({ onBack, selectedTask }) {
       type: "info", // Built-in options: 'success', 'error', 'info'
       text1: "Task Completed!",
       text2: "Your have succesfully focused on your task.",
-      position: "bottom", // 'top' or 'bottom'
+      position: "top", // 'top' or 'bottom'
       visibilityTime: 5000, // Duration in milliseconds
       onPress: () => {
         Alert.alert("toast message clicked");

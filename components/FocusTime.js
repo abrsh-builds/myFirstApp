@@ -1,11 +1,19 @@
 import { useState, useEffect } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Alert,
+  ImageBackground,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 export default function FocusTime({ onBack, selectedTask }) {
-  const times = [1, 900, 1200];
+  const times = [600, 900, 1200];
   const [isRunning, setIsRunning] = useState(false);
   const [selectedTime, setSelectedTime] = useState(600);
   const timeFormat = (times) => {
@@ -45,66 +53,79 @@ export default function FocusTime({ onBack, selectedTask }) {
   }, [isRunning, selectedTime]);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <SystemBars style="light" />
-      <Text style={styles.timerText}>{timeFormat(selectedTime)}</Text>
-      <Text style={styles.subtitle}>Focusing on:</Text>
-      <Text style={styles.focusTask}>{selectedTask}</Text>
-      <View
-        style={{
-          height: 8,
-          width: "100%",
-          backgroundColor: "#241b9a",
-          margin: 30,
-        }}
-      ></View>
-      <View style={styles.timeView}>
-        {times.map((times, index) => {
-          const minutes = Math.floor(times / 60);
-          const seconds = Math.floor(times % 60);
-          return (
-            <TouchableOpacity
-              key={index}
-              style={styles.timeManagers}
-              onPress={() => {
-                setSelectedTime(times);
-                setIsRunning(false);
-              }}
-            >
-              <Text style={{ color: "white", fontSize: 20 }}>
-                {minutes}:{seconds < 10 ? "0" : ""}
-                {seconds}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
+    <ImageBackground
+      style={styles.ImageBackground}
+      source={require("../assets/tasksBackground.jpg")}
+    >
+      <SafeAreaView style={styles.container}>
+        <TouchableOpacity onPress={onBack} style={styles.backBtn}>
+          <Ionicons name="chevron-back" size={24} color="white" />
+          <Text style={styles.backBtnText}>Back</Text>
+        </TouchableOpacity>
+        <SystemBars style="light" />
+        <Text style={styles.timerText}>{timeFormat(selectedTime)}</Text>
+        <Text style={styles.subtitle}>Focusing on:</Text>
+        <Text style={styles.focusTask}>{selectedTask}</Text>
+        <View
+          style={{
+            height: 8,
+            width: "100%",
+            backgroundColor: "#241b9a",
+            margin: 30,
+          }}
+        ></View>
+        <View style={styles.timeView}>
+          {times.map((times, index) => {
+            const minutes = Math.floor(times / 60);
+            const seconds = Math.floor(times % 60);
+            return (
+              <TouchableOpacity
+                key={index}
+                style={styles.timeManagers}
+                onPress={() => {
+                  setSelectedTime(times);
+                  setIsRunning(false);
+                }}
+              >
+                <Text style={{ color: "white", fontSize: 20 }}>
+                  {minutes}:{seconds < 10 ? "0" : ""}
+                  {seconds}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
 
-      <TouchableOpacity
-        style={styles.startBtn}
-        onPress={() => {
-          if (selectedTime === 0) {
-            return;
-          }
-          setIsRunning((prev) => !prev);
-        }}
-      >
-        <Text style={styles.startBtnText}>{isRunning ? "Stop" : "Start"}</Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={onBack} style={styles.backBtn}>
-        <Text style={styles.backBtnText}>Back</Text>
-      </TouchableOpacity>
-    </SafeAreaView>
+        <TouchableOpacity
+          style={styles.startBtn}
+          onPress={() => {
+            if (selectedTime === 0) {
+              return;
+            }
+            setIsRunning((prev) => !prev);
+          }}
+        >
+          <Text style={styles.startBtnText}>
+            {isRunning ? "Stop" : "Start"}
+          </Text>
+        </TouchableOpacity>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     fontWeight: 900,
+    display: "flex",
     alignItems: "center",
     textAlign: "center",
-    backgroundColor: "#252250",
+    backgroundColor: "transparent",
     color: "white",
+  },
+  ImageBackground: {
+    flex: 1,
+    resizeMode: "cover",
   },
   timerText: {
     fontSize: 50,
@@ -156,16 +177,11 @@ const styles = StyleSheet.create({
   },
 
   backBtn: {
-    height: 45,
-    width: 85,
-    fontSize: 70,
-    borderRadius: 15,
-    backgroundColor: "transparent",
-    borderWidth: 2,
-    borderColor: "white",
     alignItems: "center",
     justifyContent: "center",
     margin: 10,
+    alignSelf: "flex-start",
+    flexDirection: "row",
   },
   backBtnText: {
     color: "white",

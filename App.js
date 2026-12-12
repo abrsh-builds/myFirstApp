@@ -1,10 +1,19 @@
 import { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  ImageBackground,
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+  Pressable,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
 import FocusTime from "./components/FocusTime";
 import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
+
 export default function App() {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
@@ -50,13 +59,34 @@ export default function App() {
           </View>
           <View style={styles.focusedTasks}>
             <Text style={styles.focusTitle}>Things we've focused on </Text>
-            <View style={styles.taskContainer}>
-              {tasks.map((task, index) => (
-                <Text key={index} style={styles.taskText}>
-                  {index + 1}. {task}
-                </Text>
-              ))}
-            </View>
+            <ImageBackground
+              style={styles.taskBackground}
+              source={require("./assets/tasksBackground.jpg")}
+            >
+              <ScrollView
+                style={styles.taskContainer}
+                contentContainerStyle={{
+                  alignItems: "flex-start",
+                  marginTop: 20,
+                  paddingLeft: 30,
+                  justifyContent: "center",
+                }}
+              >
+                <Pressable
+                  onLongPress={() => {
+                    addTask();
+                    changeScreen();
+                    setSelectedTask(task);
+                  }}
+                >
+                  {tasks.map((task, index) => (
+                    <Text key={index} style={styles.taskText}>
+                      ● {task}
+                    </Text>
+                  ))}
+                </Pressable>
+              </ScrollView>
+            </ImageBackground>
           </View>
         </SafeAreaView>
       )}
@@ -70,15 +100,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#252250",
   },
-  taskContainer: {
-    marginLeft: 40,
-    marginTop: 15,
-    display: "flex",
-    alignItems: "left",
-  },
+
   taskText: {
     marginRight: 30,
-    fontWeight: "semibold",
+    fontWeight: 600,
     fontSize: 18,
     color: "white",
   },
@@ -118,6 +143,16 @@ const styles = StyleSheet.create({
   list: {
     paddingLeft: 80,
     fontSize: 18,
+    alignContent: "flex-start",
     color: "#fff",
+  },
+  taskBackground: {
+    height: 500,
+    width: 300,
+    resizeMode: "cover",
+    overflow: "hidden",
+    borderRadius: 15,
+    margin: 15,
+    marginTop: 20,
   },
 });

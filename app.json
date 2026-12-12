@@ -1,12 +1,11 @@
 {
   "expo": {
     "name": "My first app",
-    "slug": "My first app",
+    "slug": "my-first-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -16,6 +15,8 @@
       },
       "package": "com.anonymous.Myfirstapp"
     },
-    "plugins": []
+    "plugins": [
+      "expo-status-bar"
+    ]
   }
 }

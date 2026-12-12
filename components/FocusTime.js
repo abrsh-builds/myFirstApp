@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
+import { SystemBars } from "react-native-edge-to-edge";
 
 export default function FocusTime({ onBack, selectedTask }) {
   const times = [1, 900, 1200];
@@ -45,6 +46,7 @@ export default function FocusTime({ onBack, selectedTask }) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <SystemBars style="light" />
       <Text style={styles.timerText}>{timeFormat(selectedTime)}</Text>
       <Text style={styles.subtitle}>Focusing on:</Text>
       <Text style={styles.focusTask}>{selectedTask}</Text>

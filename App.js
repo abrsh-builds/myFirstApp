@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
 import FocusTime from "./components/FocusTime";
 import Toast from "react-native-toast-message";
+import { SystemBars } from "react-native-edge-to-edge";
 export default function App() {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
@@ -24,6 +25,7 @@ export default function App() {
 
   return (
     <>
+      <SystemBars style="light" />
       {swithScreen ? (
         <FocusTime onBack={changeScreen} selectedTask={selectedTask} />
       ) : (

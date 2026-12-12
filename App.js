@@ -81,7 +81,7 @@ export default function App() {
                 >
                   {tasks.map((task, index) => (
                     <Text key={index} style={styles.taskText}>
-                      ● {task}
+                      • {task}
                     </Text>
                   ))}
                 </Pressable>
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     color: "#fff",
   },
   focusedTasks: {
-    marginTop: 20,
+    marginTop: 60,
     padding: 10,
   },
   focusTitle: {
@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
     fontSize: 21,
     color: "#fff",
     paddingLeft: 20,
+    marginBottom: 5,
   },
   list: {
     paddingLeft: 80,
@@ -148,11 +149,11 @@ const styles = StyleSheet.create({
   },
   taskBackground: {
     height: 500,
-    width: 300,
+    width: 370,
     resizeMode: "cover",
     overflow: "hidden",
     borderRadius: 15,
-    margin: 15,
+    margin: 10,
     marginTop: 20,
   },
 });

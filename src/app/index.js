@@ -16,18 +16,22 @@ import { router, useLocalSearchParams } from "expo-router";
 
 export default function App() {
   const [task, setTask] = useState("");
-  const [tasks, setTasks] = useState([]);
   const params = useLocalSearchParams();
+  const finishedTasks = params.finishedTasks
+    ? JSON.parse(params.finishedTasks)
+    : [];
 
   const addTask = () => {
     const trimmed = task.trim();
     if (trimmed.length > 0) {
-      setTasks((prev) => [...prev, trimmed]);
       setTask("");
-
       router.push({
         pathname: "/FocusTime",
-        params: { selectedTask: trimmed, finishedTasks: tasks },
+        params: {
+          selectedTask: trimmed,
+          finishedTasks: JSON.stringify(finishedTasks),
+          isNewTask: "true",
+        },
       });
     }
   };
@@ -69,13 +73,17 @@ export default function App() {
                 justifyContent: "center",
               }}
             >
-              {tasks.map((task, index) => (
+              {finishedTasks.map((task, index) => (
                 <Pressable
                   key={index}
                   onLongPress={() => {
                     router.push({
                       pathname: "/FocusTime",
-                      params: { selectedTask: task },
+                      params: {
+                        selectedTask: task,
+                        finishedTasks: JSON.stringify(finishedTasks),
+                        isNewTask: "false",
+                      },
                     });
                   }}
                 >

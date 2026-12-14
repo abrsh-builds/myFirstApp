@@ -14,7 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 
 export default function FocusTime() {
-  const times = [600, 900, 1200];
+  const times = [1, 900, 1200];
   const [isRunning, setIsRunning] = useState(false);
   const [selectedTime, setSelectedTime] = useState(600);
   const timeFormat = (times) => {
@@ -23,6 +23,11 @@ export default function FocusTime() {
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
   const params = useLocalSearchParams();
+  const finishedTasks = params.finishedTasks
+    ? JSON.parse(params.finishedTasks)
+    : [];
+
+  const finishedTask = params.selectedTask;
   const ShowToastMessage = () => {
     Toast.show({
       swipeable: true,
@@ -31,9 +36,6 @@ export default function FocusTime() {
       text2: `Your have succesfully focused on ${params.selectedTask}`,
       position: "top", // 'top' or 'bottom'
       visibilityTime: 5000, // Duration in milliseconds
-      onPress: () => {
-        Alert.alert("toast message clicked");
-      },
     });
   };
   //setIntrval(), setTimeout()
@@ -61,7 +63,16 @@ export default function FocusTime() {
       <SafeAreaView style={styles.container}>
         <TouchableOpacity
           onPress={() => {
-            router.back();
+            const updatedTasks =
+              params.isNewTask === "true"
+                ? [...finishedTasks, finishedTask]
+                : finishedTasks;
+            router.push({
+              pathname: "/",
+              params: {
+                finishedTasks: JSON.stringify(updatedTasks),
+              },
+            });
           }}
           style={styles.backBtn}
         >
@@ -115,6 +126,7 @@ export default function FocusTime() {
             {isRunning ? "Stop" : "Start"}
           </Text>
         </TouchableOpacity>
+        <Toast />
       </SafeAreaView>
     </ImageBackground>
   );

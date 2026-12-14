@@ -16,7 +16,8 @@
       "package": "com.anonymous.Myfirstapp"
     },
     "plugins": [
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-router"
     ]
   }
 }

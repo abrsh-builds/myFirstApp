@@ -11,8 +11,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { router, useLocalSearchParams } from "expo-router";
 
-export default function FocusTime({ onBack, selectedTask }) {
+export default function FocusTime() {
   const times = [600, 900, 1200];
   const [isRunning, setIsRunning] = useState(false);
   const [selectedTime, setSelectedTime] = useState(600);
@@ -21,12 +22,13 @@ export default function FocusTime({ onBack, selectedTask }) {
     const seconds = Math.floor(times % 60);
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
+  const params = useLocalSearchParams();
   const ShowToastMessage = () => {
     Toast.show({
       swipeable: true,
       type: "info", // Built-in options: 'success', 'error', 'info'
       text1: "Task Completed!",
-      text2: "Your have succesfully focused on your task.",
+      text2: `Your have succesfully focused on ${params.selectedTask}`,
       position: "top", // 'top' or 'bottom'
       visibilityTime: 5000, // Duration in milliseconds
       onPress: () => {
@@ -51,21 +53,25 @@ export default function FocusTime({ onBack, selectedTask }) {
 
     return () => clearInterval(intervalId);
   }, [isRunning, selectedTime]);
-
   return (
     <ImageBackground
       style={styles.ImageBackground}
-      source={require("../assets/tasksBackground.jpg")}
+      source={require("../../assets/tasksBackground.jpg")}
     >
       <SafeAreaView style={styles.container}>
-        <TouchableOpacity onPress={onBack} style={styles.backBtn}>
+        <TouchableOpacity
+          onPress={() => {
+            router.back();
+          }}
+          style={styles.backBtn}
+        >
           <Ionicons name="chevron-back" size={24} color="white" />
           <Text style={styles.backBtnText}>Back</Text>
         </TouchableOpacity>
         <SystemBars style="light" />
         <Text style={styles.timerText}>{timeFormat(selectedTime)}</Text>
         <Text style={styles.subtitle}>Focusing on:</Text>
-        <Text style={styles.focusTask}>{selectedTask}</Text>
+        <Text style={styles.focusTask}>{params.selectedTask}</Text>
         <View
           style={{
             height: 8,

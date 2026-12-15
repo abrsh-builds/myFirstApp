@@ -65,7 +65,7 @@ export default function FocusTime() {
           onPress={() => {
             const updatedTasks =
               params.isNewTask === "true"
-                ? [...finishedTasks, finishedTask]
+                ? [finishedTask, ...finishedTasks]
                 : finishedTasks;
             router.push({
               pathname: "/",
@@ -87,7 +87,7 @@ export default function FocusTime() {
           style={{
             height: 8,
             width: "100%",
-            backgroundColor: "#241b9a",
+            backgroundColor: "blue",
             margin: 30,
           }}
         ></View>

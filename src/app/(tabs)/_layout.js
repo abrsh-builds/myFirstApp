@@ -1,8 +1,21 @@
 import { StyleSheet, View } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useContext } from "react";
+import { TasksContext } from "../../contexts/TasksContext,";
+import { TasksProvider } from "../../contexts/TasksContext,";
 
-const Layout = () => {
+export default function Layout() {
+  return (
+    <TasksProvider>
+      <TabNavigator />
+    </TasksProvider>
+  );
+}
+
+const TabNavigator = () => {
+  const { setFinishedTasks, activeTask, setActiveTask } =
+    useContext(TasksContext);
   return (
     <Tabs
       screenOptions={{
@@ -10,8 +23,11 @@ const Layout = () => {
         tabBarInactiveTintColor: "#928585",
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: "#252250",
+          height: 80,
+          backgroundColor: "transparent",
+          position: "absolute",
           borderTopWidth: 0,
+          elevation: 0,
         },
       }}
     >
@@ -22,6 +38,13 @@ const Layout = () => {
           tabBarIcon: () => (
             <Ionicons name="home-outline" size={24} color="white" />
           ),
+        }}
+        listeners={{
+          tabPress: () => {
+            if (activeTask) {
+              setFinishedTasks((prev) => [activeTask, ...prev]);
+            }
+          },
         }}
       />
 
@@ -53,7 +76,3 @@ const Layout = () => {
     </Tabs>
   );
 };
-
-const styles = StyleSheet.create({});
-
-export default Layout;

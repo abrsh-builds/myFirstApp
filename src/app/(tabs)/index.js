@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import {
   ImageBackground,
   View,
@@ -13,13 +13,13 @@ import { TextInput } from "react-native-paper";
 import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
 import { router, useLocalSearchParams } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { TasksContext } from "../../contexts/TasksContext,";
 
 export default function App() {
   const [task, setTask] = useState("");
   const params = useLocalSearchParams();
-  const finishedTasks = params.finishedTasks
-    ? JSON.parse(params.finishedTasks)
-    : [];
+  const { finishedTasks } = useContext(TasksContext);
 
   const addTask = () => {
     const trimmed = task.trim();
@@ -39,38 +39,39 @@ export default function App() {
   return (
     <>
       <SystemBars style="light" />
+      <ImageBackground
+        style={styles.background}
+        source={require("../../../assets/tasksBackground.jpg")}
+      >
+        <SafeAreaView style={styles.container}>
+          <View style={styles.InputContainer}>
+            <TextInput
+              style={styles.Input}
+              mode="outlined"
+              placeholder="what would you like to focus..."
+              value={task}
+              onChangeText={(text) => setTask(text)}
+            />
+            <TouchableOpacity
+              style={styles.fabButton}
+              onPress={() => {
+                addTask();
+              }}
+            >
+              <Text style={styles.fabText}>+</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.focusedTasks}>
+            <Text style={styles.focusTitle}>Things You've focused on </Text>
 
-      <SafeAreaView style={styles.container}>
-        <View style={styles.InputContainer}>
-          <TextInput
-            style={styles.Input}
-            mode="outlined"
-            placeholder="what would you like to focus..."
-            value={task}
-            onChangeText={(text) => setTask(text)}
-          />
-          <TouchableOpacity
-            style={styles.fabButton}
-            onPress={() => {
-              addTask();
-            }}
-          >
-            <Text style={styles.fabText}>+</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={styles.focusedTasks}>
-          <Text style={styles.focusTitle}>Things we've focused on </Text>
-          <ImageBackground
-            style={styles.taskBackground}
-            source={require("../../../assets/tasksBackground.jpg")}
-          >
             <ScrollView
               style={styles.taskContainer}
               contentContainerStyle={{
+                display: "flex",
                 alignItems: "flex-start",
-                marginTop: 20,
-                paddingLeft: 30,
                 justifyContent: "center",
+                marginTop: 30,
+                marginLeft: 90,
               }}
             >
               {finishedTasks.map((task, index) => (
@@ -81,35 +82,43 @@ export default function App() {
                       pathname: "/FocusTime",
                       params: {
                         selectedTask: task,
-                        finishedTasks: JSON.stringify(finishedTasks),
                         isNewTask: "false",
                       },
                     });
                   }}
                 >
-                  <Text style={styles.taskText}>• {task}</Text>
+                  <Text style={styles.taskText}>
+                    <Ionicons
+                      name="radio-button-on-sharp"
+                      size={18}
+                      color="white"
+                    />{" "}
+                    {task}
+                  </Text>
                 </Pressable>
               ))}
             </ScrollView>
-          </ImageBackground>
-        </View>
-      </SafeAreaView>
-
-      <Toast />
+          </View>
+        </SafeAreaView>
+        <Toast />
+      </ImageBackground>
     </>
   );
 }
 const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
   container: {
     flex: 1,
-    backgroundColor: "#252250",
+    backgroundColor: "transparent",
   },
 
   taskText: {
-    marginRight: 30,
     fontWeight: 600,
     fontSize: 18,
     color: "white",
+    marginTop: 8,
   },
 
   InputContainer: {
@@ -150,14 +159,5 @@ const styles = StyleSheet.create({
     fontSize: 18,
     alignContent: "flex-start",
     color: "#fff",
-  },
-  taskBackground: {
-    height: 500,
-    width: 300,
-    resizeMode: "cover",
-    overflow: "hidden",
-    borderRadius: 15,
-    margin: 30,
-    marginTop: 20,
   },
 });

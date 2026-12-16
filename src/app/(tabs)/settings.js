@@ -3,20 +3,26 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const Settings = () => {
   return (
-    <SafeAreaView
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
+    <SafeAreaView style={styles.container}>
       <View>
-        <Text>welcome to settings</Text>
+        <Text style={styles.text}>this is settings screen</Text>
       </View>
     </SafeAreaView>
   );
 };
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#252250",
+    color: "white",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  text: {
+    color: "white",
+  },
+});
 
 export default Settings;

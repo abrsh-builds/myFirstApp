@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import {
   View,
   Text,
@@ -12,6 +12,7 @@ import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
+import { TasksContext } from "../../contexts/TasksContext,";
 
 export default function FocusTime() {
   const times = [600, 900, 1200];
@@ -23,19 +24,17 @@ export default function FocusTime() {
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
   const params = useLocalSearchParams();
-  const finishedTasks = params.finishedTasks
-    ? JSON.parse(params.finishedTasks)
-    : [];
+  const { finishedTasks, setFinishedTasks, activeTask, setActiveTask } =
+    useContext(TasksContext);
 
-  const finishedTask = params.selectedTask;
   const ShowToastMessage = () => {
     Toast.show({
       swipeable: true,
       type: "info", // Built-in options: 'success', 'error', 'info'
       text1: "Task Completed!",
-      text2: `Your have succesfully focused on ${params.selectedTask}`,
+      text2: `Your have succesfully focused on ${activeTask}`,
       position: "top", // 'top' or 'bottom'
-      visibilityTime: 5000, // Duration in milliseconds
+      visibilityTime: 2000, // Duration in milliseconds
     });
   };
   //setIntrval(), setTimeout()
@@ -52,9 +51,11 @@ export default function FocusTime() {
         }
       }, 1000);
     }
-
     return () => clearInterval(intervalId);
   }, [isRunning, selectedTime]);
+  useEffect(() => {
+    setActiveTask(params.selectedTask);
+  }, [params.selectedTask]);
   return (
     <ImageBackground
       style={styles.ImageBackground}
@@ -63,16 +64,10 @@ export default function FocusTime() {
       <SafeAreaView style={styles.container}>
         <TouchableOpacity
           onPress={() => {
-            const updatedTasks =
-              params.isNewTask === "true"
-                ? [finishedTask, ...finishedTasks]
-                : finishedTasks;
-            router.push({
-              pathname: "/",
-              params: {
-                finishedTasks: JSON.stringify(updatedTasks),
-              },
-            });
+            if (params.isNewTask === "true") {
+              setFinishedTasks((prev) => [activeTask, ...prev]);
+            }
+            router.push("/");
           }}
           style={styles.backBtn}
         >
@@ -82,7 +77,10 @@ export default function FocusTime() {
         <SystemBars style="light" />
         <Text style={styles.timerText}>{timeFormat(selectedTime)}</Text>
         <Text style={styles.subtitle}>Focusing on:</Text>
-        <Text style={styles.focusTask}>{params.selectedTask}</Text>
+        <View style={styles.focusTaskContainer}>
+          <Text style={styles.focusTask}>{activeTask}</Text>
+        </View>
+
         <View
           style={{
             height: 8,
@@ -143,7 +141,6 @@ const styles = StyleSheet.create({
   },
   ImageBackground: {
     flex: 1,
-    resizeMode: "cover",
   },
   timerText: {
     fontSize: 50,
@@ -155,8 +152,15 @@ const styles = StyleSheet.create({
     color: "white",
     fontWeight: 350,
   },
+  focusTaskContainer: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    textAlign: "center",
+    maxWidth: 350,
+  },
   focusTask: {
-    fontSize: 30,
+    fontSize: 25,
     color: "white",
     fontWeight: 700,
   },

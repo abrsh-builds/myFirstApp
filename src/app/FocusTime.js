@@ -14,7 +14,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 
 export default function FocusTime() {
-  const times = [1, 900, 1200];
+  const times = [600, 900, 1200];
   const [isRunning, setIsRunning] = useState(false);
   const [selectedTime, setSelectedTime] = useState(600);
   const timeFormat = (times) => {
@@ -87,7 +87,7 @@ export default function FocusTime() {
           style={{
             height: 8,
             width: "100%",
-            backgroundColor: "blue",
+            backgroundColor: "#514e4e",
             margin: 30,
           }}
         ></View>

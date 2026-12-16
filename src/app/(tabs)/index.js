@@ -62,7 +62,7 @@ export default function App() {
           <Text style={styles.focusTitle}>Things we've focused on </Text>
           <ImageBackground
             style={styles.taskBackground}
-            source={require("../../assets/tasksBackground.jpg")}
+            source={require("../../../assets/tasksBackground.jpg")}
           >
             <ScrollView
               style={styles.taskContainer}
@@ -153,11 +153,11 @@ const styles = StyleSheet.create({
   },
   taskBackground: {
     height: 500,
-    width: 370,
+    width: 300,
     resizeMode: "cover",
     overflow: "hidden",
     borderRadius: 15,
-    margin: 10,
+    margin: 30,
     marginTop: 20,
   },
 });

@@ -58,7 +58,7 @@ export default function FocusTime() {
   return (
     <ImageBackground
       style={styles.ImageBackground}
-      source={require("../../assets/tasksBackground.jpg")}
+      source={require("../../../assets/tasksBackground.jpg")}
     >
       <SafeAreaView style={styles.container}>
         <TouchableOpacity

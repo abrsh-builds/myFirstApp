@@ -43,6 +43,13 @@ const Layout = () => {
           ),
         }}
       />
+      <Tabs.Screen
+        name="FocusTime"
+        options={{
+          title: "Focus",
+          href: null,
+        }}
+      />
     </Tabs>
   );
 };

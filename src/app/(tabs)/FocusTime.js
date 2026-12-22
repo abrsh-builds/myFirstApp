@@ -56,6 +56,7 @@ export default function FocusTime() {
   useEffect(() => {
     setActiveTask(params.selectedTask);
   }, [params.selectedTask]);
+
   return (
     <ImageBackground
       style={styles.ImageBackground}
@@ -64,8 +65,14 @@ export default function FocusTime() {
       <SafeAreaView style={styles.container}>
         <TouchableOpacity
           onPress={() => {
-            if (params.isNewTask === "true") {
-              setFinishedTasks((prev) => [activeTask, ...prev]);
+            if (params.isNewTask === "true" && activeTask) {
+              setFinishedTasks((prev) => {
+                if (prev.includes(activeTask)) {
+                  return prev;
+                }
+
+                return [activeTask, ...prev];
+              });
             }
             router.push("/");
           }}

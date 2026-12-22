@@ -39,13 +39,6 @@ const TabNavigator = () => {
             <Ionicons name="home-outline" size={24} color="white" />
           ),
         }}
-        listeners={{
-          tabPress: () => {
-            if (activeTask) {
-              setFinishedTasks((prev) => [activeTask, ...prev]);
-            }
-          },
-        }}
       />
 
       <Tabs.Screen

@@ -14,12 +14,12 @@ import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { TasksContext } from "../../contexts/TasksContext,";
+import { useTasks } from "../../contexts/TasksContext,";
 
 export default function App() {
   const [task, setTask] = useState("");
   const params = useLocalSearchParams();
-  const { finishedTasks } = useContext(TasksContext);
+  const { finishedTasks } = useTasks();
 
   const addTask = () => {
     const trimmed = task.trim();

@@ -12,7 +12,7 @@ import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
-import { TasksContext } from "../../contexts/TasksContext,";
+import { useTasks } from "../../contexts/TasksContext,";
 
 export default function FocusTime() {
   const times = [600, 900, 1200];
@@ -25,7 +25,7 @@ export default function FocusTime() {
   };
   const params = useLocalSearchParams();
   const { finishedTasks, setFinishedTasks, activeTask, setActiveTask } =
-    useContext(TasksContext);
+    useTasks();
 
   const ShowToastMessage = () => {
     Toast.show({

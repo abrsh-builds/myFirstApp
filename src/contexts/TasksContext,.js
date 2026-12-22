@@ -3,12 +3,20 @@ import { createContext, useContext, useState } from "react";
 export const TasksContext = createContext();
 
 export function TasksProvider({ children }) {
+  const [task, setTask] = useState("");
   const [finishedTasks, setFinishedTasks] = useState([]);
   const [activeTask, setActiveTask] = useState(null);
 
   return (
     <TasksContext.Provider
-      value={{ finishedTasks, setFinishedTasks, activeTask, setActiveTask }}
+      value={{
+        task,
+        setTask,
+        finishedTasks,
+        setFinishedTasks,
+        activeTask,
+        setActiveTask,
+      }}
     >
       {children}
     </TasksContext.Provider>

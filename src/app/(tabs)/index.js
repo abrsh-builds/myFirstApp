@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import {
   ImageBackground,
   View,
@@ -17,9 +17,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTasks } from "../../contexts/TasksContext,";
 
 export default function App() {
-  const [task, setTask] = useState("");
   const params = useLocalSearchParams();
-  const { finishedTasks } = useTasks();
+  const { task, setTask, finishedTasks } = useTasks();
 
   const addTask = () => {
     const trimmed = task.trim();

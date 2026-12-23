@@ -24,8 +24,7 @@ export default function FocusTime() {
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
   const params = useLocalSearchParams();
-  const { finishedTasks, setFinishedTasks, activeTask, setActiveTask } =
-    useTasks();
+  const { setFinishedTasks, activeTask, setActiveTask } = useTasks();
 
   const ShowToastMessage = () => {
     Toast.show({

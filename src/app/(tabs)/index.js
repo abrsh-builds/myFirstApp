@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   ImageBackground,
   View,
@@ -12,12 +11,11 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
 import Toast from "react-native-toast-message";
 import { SystemBars } from "react-native-edge-to-edge";
-import { router, useLocalSearchParams } from "expo-router";
+import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTasks } from "../../contexts/TasksContext,";
 
 export default function App() {
-  const params = useLocalSearchParams();
   const { task, setTask, finishedTasks } = useTasks();
 
   const addTask = () => {

@@ -1,21 +1,19 @@
-import { StyleSheet, View } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useContext } from "react";
-import { TasksContext } from "../../contexts/TasksContext,";
 import { TasksProvider } from "../../contexts/TasksContext,";
+import ColorProvider from "../../contexts/colorContext";
 
 export default function Layout() {
   return (
-    <TasksProvider>
-      <TabNavigator />
-    </TasksProvider>
+    <ColorProvider>
+      <TasksProvider>
+        <TabNavigator />
+      </TasksProvider>
+    </ColorProvider>
   );
 }
 
 const TabNavigator = () => {
-  const { setFinishedTasks, activeTask, setActiveTask } =
-    useContext(TasksContext);
   return (
     <Tabs
       screenOptions={{

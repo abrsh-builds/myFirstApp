@@ -1,11 +1,18 @@
-import { StyleSheet, View, Text } from "react-native";
+import { StyleSheet, View, Text, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import { useColors } from "../../contexts/colorContext";
+import { SystemBars } from "react-native-edge-to-edge";
 const History = () => {
+  const { colors, statusBarStyle } = useColors();
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
+      <SystemBars style={statusBarStyle} />
       <View>
-        <Text style={styles.text}>this is your History</Text>
+        <Text style={[styles.text, { color: colors.text }]}>
+          this is history screen
+        </Text>
       </View>
     </SafeAreaView>
   );

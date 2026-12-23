@@ -62,7 +62,9 @@ export default function App() {
             </TouchableOpacity>
           </View>
           <View style={styles.focusedTasks}>
-            <Text style={styles.focusTitle}>Things You've focused on </Text>
+            <Text style={[styles.focusTitle, { color: colors.text }]}>
+              Things You've focused on
+            </Text>
 
             <ScrollView
               style={styles.taskContainer}

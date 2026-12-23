@@ -1,16 +1,31 @@
 import { createContext, useContext, useState } from "react";
-import { colors } from "../utils/colors";
+import {
+  darkStatusBar,
+  lightStatusBar,
+  lightTheme,
+  darkTheme,
+} from "../utils/colors";
 export const ColorsContext = createContext();
 
 export default function ColorProvider({ children }) {
-  const [mode, setMode] = useState("dark");
-  const theme = colors[mode];
+  const [isDark, setIsDark] = useState(true);
+  const toggleTheme = () => {
+    setIsDark((prev) => !prev);
+  };
+  const colors = isDark ? darkTheme : lightTheme;
+  const statusBarStyle = isDark ? lightStatusBar : darkStatusBar;
   return (
-    <ColorsContext.Provider value={{ mode, setMode, theme }}>
+    <ColorsContext.Provider
+      value={{ isDark, setIsDark, toggleTheme, colors, statusBarStyle }}
+    >
       {children}
     </ColorsContext.Provider>
   );
 }
 export const useColors = () => {
-  return useContext(ColorsContext);
+  const context = useContext(ColorsContext);
+  if (!context) {
+    throw new Error("useColors must be used within a color provider ");
+  }
+  return context;
 };

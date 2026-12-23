@@ -3,11 +3,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useColors } from "../../contexts/colorContext";
 
 const Settings = () => {
-  const { theme, mode, setMode } = useColors();
+  const { colors, toggleTheme, statusBarStyle } = useColors();
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <View>
-        <Text style={styles.text}>this is settings screen</Text>
+        <Text style={[styles.text, { color: colors.text }]}>
+          this is settings screen
+        </Text>
       </View>
     </SafeAreaView>
   );
@@ -16,15 +20,12 @@ const Settings = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.background,
     color: "white",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
   },
-  text: {
-    color: theme.text,
-  },
+  text: {},
 });
 
 export default Settings;

@@ -14,10 +14,11 @@ import { SystemBars } from "react-native-edge-to-edge";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTasks } from "../../contexts/TasksContext,";
+import { useColors } from "../../contexts/colorContext";
 
 export default function App() {
   const { task, setTask, finishedTasks } = useTasks();
-
+  const { colors, statusBarStyle } = useColors();
   const addTask = () => {
     const trimmed = task.trim();
     if (trimmed.length > 0) {
@@ -35,12 +36,14 @@ export default function App() {
 
   return (
     <>
-      <SystemBars style="light" />
+      <SystemBars style={statusBarStyle} />
       <ImageBackground
         style={styles.background}
         source={require("../../../assets/tasksBackground.jpg")}
       >
-        <SafeAreaView style={styles.container}>
+        <SafeAreaView
+          style={[styles.container, { backgroundColor: colors.background }]}
+        >
           <View style={styles.InputContainer}>
             <TextInput
               style={styles.Input}
@@ -108,7 +111,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: "transparent",
   },
 
   taskText: {

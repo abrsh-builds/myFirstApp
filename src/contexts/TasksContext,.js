@@ -24,5 +24,9 @@ export function TasksProvider({ children }) {
 }
 export const useTasks = () => {
   const context = useContext(TasksContext);
+
+  if (!context) {
+    throw new Error("useColors must be used within a color provider ");
+  }
   return context;
 };

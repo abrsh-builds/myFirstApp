@@ -4,7 +4,7 @@ import { useColors } from "../../contexts/colorContext";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function Settings() {
-  const { isDark, colors, toggleTheme, statusBarStyle } = useColors();
+  const { isDark, colors, toggleTheme } = useColors();
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background }]}
@@ -17,14 +17,20 @@ export default function Settings() {
       <View>
         <Pressable
           onPress={toggleTheme}
-          style={[styles.toogleBtn, { borderColor: colors.text }]}
+          style={[
+            styles.toogleBtn,
+            {
+              borderColor: colors.text,
+              backgroundColor: colors.buttonBackground,
+            },
+          ]}
         >
           <Ionicons
             name={isDark ? "sunny" : "moon"}
             size={24}
-            color={colors.text}
+            color={colors.onPrimary}
           />
-          <Text style={[styles.themeText, {}]}>
+          <Text style={[styles.themeText, { color: colors.onPrimary }]}>
             {isDark ? "light mode" : "dark mode"}
           </Text>
         </Pressable>
@@ -52,7 +58,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 30,
-    backgroundColor: "#83BDf7",
     borderWidth: 2,
     borderRadius: 50,
   },

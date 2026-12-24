@@ -11,6 +11,7 @@ export const lightTheme = {
   progress: "#7950F2",
   onPrimary: "#FFFFFF",
   statusBar: "dark",
+  buttonBackground: "#071a3d",
 };
 export const darkTheme = {
   background: "#08061c",
@@ -21,6 +22,7 @@ export const darkTheme = {
   border: "#403958",
   success: "#66D9A0",
   progress: "#A99AFF",
-  onPrimary: "#171529",
+  onPrimary: "#cfcdd9",
   statusBar: "light",
+  buttonBackground: "#2e5f92",
 };

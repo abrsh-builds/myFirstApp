@@ -1,7 +1,6 @@
 import { StyleSheet, View, Text, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColors } from "../../contexts/colorContext";
-import { SystemBars } from "react-native-edge-to-edge";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function Settings() {
@@ -10,21 +9,23 @@ export default function Settings() {
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background }]}
     >
-      <SystemBars style={statusBarStyle} />
       <View>
         <Text style={[styles.text, { color: colors.text }]}>
           this is settings screen
         </Text>
       </View>
       <View>
-        <Pressable onPress={toggleTheme} style={styles.toogleBtn}>
+        <Pressable
+          onPress={toggleTheme}
+          style={[styles.toogleBtn, { borderColor: colors.text }]}
+        >
           <Ionicons
             name={isDark ? "sunny-outline" : "moon-outline"}
             size={24}
             color={colors.text}
-          />{" "}
-          <Text style={{ color: colors.text }}>
-            {isDark ? "switch to light mode" : "switch to dark mode"}
+          />
+          <Text style={[styles.themeText, {}]}>
+            {isDark ? "light mode" : "dark mode"}
           </Text>
         </Pressable>
       </View>
@@ -43,10 +44,16 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 22,
   },
+
   toogleBtn: {
+    width: 100,
+    height: 65,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     marginTop: 30,
+    backgroundColor: "#83BDf7",
+    borderWidth: 2,
+    borderRadius: 50,
   },
 });

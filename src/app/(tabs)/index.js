@@ -18,7 +18,7 @@ import { useColors } from "../../contexts/colorContext";
 
 export default function App() {
   const { task, setTask, finishedTasks } = useTasks();
-  const { colors, statusBarStyle } = useColors();
+  const { colors } = useColors();
   const addTask = () => {
     const trimmed = task.trim();
     if (trimmed.length > 0) {
@@ -36,7 +36,6 @@ export default function App() {
 
   return (
     <>
-      <SystemBars style={statusBarStyle} />
       <ImageBackground
         style={styles.background}
         source={require("../../../assets/tasksBackground.jpg")}
@@ -53,12 +52,22 @@ export default function App() {
               onChangeText={(text) => setTask(text)}
             />
             <TouchableOpacity
-              style={styles.fabButton}
+              style={[
+                styles.fabButton,
+                { color: colors.text, borderColor: colors.text },
+              ]}
               onPress={() => {
                 addTask();
               }}
             >
-              <Text style={styles.fabText}>+</Text>
+              <Text
+                style={[
+                  styles.fabText,
+                  { color: colors.text, borderColor: colors.text },
+                ]}
+              >
+                +
+              </Text>
             </TouchableOpacity>
           </View>
           <View style={styles.focusedTasks}>
@@ -89,11 +98,11 @@ export default function App() {
                     });
                   }}
                 >
-                  <Text style={styles.taskText}>
+                  <Text style={[styles.taskText, { color: colors.text }]}>
                     <Ionicons
                       name="radio-button-on-sharp"
                       size={18}
-                      color="white"
+                      color={colors.text}
                     />{" "}
                     {task}
                   </Text>
@@ -136,7 +145,6 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
     borderWidth: 2,
     marginLeft: 7,
-    borderColor: "white",
     alignItems: "center",
     justifyContent: "center",
   },

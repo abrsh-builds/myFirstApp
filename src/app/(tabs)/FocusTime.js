@@ -9,10 +9,10 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import { SystemBars } from "react-native-edge-to-edge";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useTasks } from "../../contexts/TasksContext,";
+import { useColors } from "../../contexts/colorContext";
 
 export default function FocusTime() {
   const times = [600, 900, 1200];
@@ -25,6 +25,7 @@ export default function FocusTime() {
   };
   const params = useLocalSearchParams();
   const { setFinishedTasks, activeTask, setActiveTask } = useTasks();
+  const { colors } = useColors();
 
   const ShowToastMessage = () => {
     Toast.show({
@@ -57,82 +58,85 @@ export default function FocusTime() {
   }, [params.selectedTask]);
 
   return (
-    <ImageBackground
-      style={styles.ImageBackground}
-      source={require("../../../assets/tasksBackground.jpg")}
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
     >
-      <SafeAreaView style={styles.container}>
-        <TouchableOpacity
-          onPress={() => {
-            if (params.isNewTask === "true" && activeTask) {
-              setFinishedTasks((prev) => {
-                if (prev.includes(activeTask)) {
-                  return prev;
-                }
+      <TouchableOpacity
+        onPress={() => {
+          if (params.isNewTask === "true" && activeTask) {
+            setFinishedTasks((prev) => {
+              if (prev.includes(activeTask)) {
+                return prev;
+              }
 
-                return [activeTask, ...prev];
-              });
-            }
-            router.push("/");
-          }}
-          style={styles.backBtn}
-        >
-          <Ionicons name="chevron-back" size={24} color="white" />
-          <Text style={styles.backBtnText}>Back</Text>
-        </TouchableOpacity>
-        <SystemBars style="light" />
-        <Text style={styles.timerText}>{timeFormat(selectedTime)}</Text>
-        <Text style={styles.subtitle}>Focusing on:</Text>
-        <View style={styles.focusTaskContainer}>
-          <Text style={styles.focusTask}>{activeTask}</Text>
-        </View>
+              return [activeTask, ...prev];
+            });
+          }
+          router.push("/");
+        }}
+        style={[styles.backBtn, { color: colors.text }]}
+      >
+        <Ionicons name="chevron-back" size={24} color={colors.text} />
+        <Text style={[styles.backBtnText, { color: colors.text }]}>Back</Text>
+      </TouchableOpacity>
 
-        <View
-          style={{
-            height: 8,
-            width: "100%",
-            backgroundColor: "#514e4e",
-            margin: 30,
-          }}
-        ></View>
-        <View style={styles.timeView}>
-          {times.map((times, index) => {
-            const minutes = Math.floor(times / 60);
-            const seconds = Math.floor(times % 60);
-            return (
-              <TouchableOpacity
-                key={index}
-                style={styles.timeManagers}
-                onPress={() => {
-                  setSelectedTime(times);
-                  setIsRunning(false);
-                }}
-              >
-                <Text style={{ color: "white", fontSize: 20 }}>
-                  {minutes}:{seconds < 10 ? "0" : ""}
-                  {seconds}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+      <Text style={[styles.timerText, { color: colors.text }]}>
+        {timeFormat(selectedTime)}
+      </Text>
+      <Text style={[styles.subtitle, { color: colors.text }]}>
+        Focusing on:
+      </Text>
+      <View style={[styles.focusTaskContainer, { color: colors.text }]}>
+        <Text style={[styles.focusTask, { color: colors.text }]}>
+          {activeTask}
+        </Text>
+      </View>
 
-        <TouchableOpacity
-          style={styles.startBtn}
-          onPress={() => {
-            if (selectedTime === 0) {
-              return;
-            }
-            setIsRunning((prev) => !prev);
-          }}
-        >
-          <Text style={styles.startBtnText}>
-            {isRunning ? "Stop" : "Start"}
-          </Text>
-        </TouchableOpacity>
-        <Toast />
-      </SafeAreaView>
-    </ImageBackground>
+      <View
+        style={{
+          height: 8,
+          width: "100%",
+          backgroundColor: "#514e4e",
+          margin: 30,
+        }}
+      ></View>
+      <View style={styles.timeView}>
+        {times.map((times, index) => {
+          const minutes = Math.floor(times / 60);
+          const seconds = Math.floor(times % 60);
+          return (
+            <TouchableOpacity
+              key={index}
+              style={[styles.timeManagers, { borderColor: colors.text }]}
+              onPress={() => {
+                setSelectedTime(times);
+                setIsRunning(false);
+              }}
+            >
+              <Text style={[{ fontSize: 20 }, { color: colors.text }]}>
+                {minutes}:{seconds < 10 ? "0" : ""}
+                {seconds}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+
+      <TouchableOpacity
+        style={[styles.startBtn, { borderColor: colors.text }]}
+        onPress={() => {
+          if (selectedTime === 0) {
+            return;
+          }
+          setIsRunning((prev) => !prev);
+        }}
+      >
+        <Text style={[styles.startBtnText, { color: colors.text }]}>
+          {isRunning ? "Stop" : "Start"}
+        </Text>
+      </TouchableOpacity>
+      <Toast />
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({
@@ -145,9 +149,7 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
     color: "white",
   },
-  ImageBackground: {
-    flex: 1,
-  },
+  ImageBackground: {},
   timerText: {
     fontSize: 50,
     color: "white",
@@ -183,7 +185,7 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     backgroundColor: "transparent",
     borderWidth: 2,
-    borderColor: "white",
+
     alignItems: "center",
     justifyContent: "center",
   },
@@ -194,7 +196,7 @@ const styles = StyleSheet.create({
     borderRadius: "50%",
     backgroundColor: "transparent",
     borderWidth: 2,
-    borderColor: "white",
+
     alignItems: "center",
     justifyContent: "center",
     margin: 20,

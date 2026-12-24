@@ -25,7 +25,7 @@ export default function ColorProvider({ children }) {
 export const useColors = () => {
   const context = useContext(ColorsContext);
   if (!context) {
-    throw new Error("useColors must be used within a color provider ");
+    throw new Error("useColors must be used within a context provider ");
   }
   return context;
 };

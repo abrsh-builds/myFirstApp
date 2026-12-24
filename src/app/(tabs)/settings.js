@@ -20,7 +20,7 @@ export default function Settings() {
           style={[styles.toogleBtn, { borderColor: colors.text }]}
         >
           <Ionicons
-            name={isDark ? "sunny-outline" : "moon-outline"}
+            name={isDark ? "sunny" : "moon"}
             size={24}
             color={colors.text}
           />

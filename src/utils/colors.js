@@ -1,7 +1,7 @@
 export const darkStatusBar = "dark";
 export const lightStatusBar = "light";
 export const lightTheme = {
-  background: "#c7bcf4",
+  background: "#d0ced8",
   surface: "#FFFFFF",
   primary: "#6547D8",
   text: "#403b59",
@@ -13,7 +13,7 @@ export const lightTheme = {
   statusBar: "dark",
 };
 export const darkTheme = {
-  background: "#1a163e",
+  background: "#08061c",
   surface: "#25213D",
   primary: "#A99AFF",
   text: "#dedbf0",

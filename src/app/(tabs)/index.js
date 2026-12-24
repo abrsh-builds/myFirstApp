@@ -10,7 +10,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
 import Toast from "react-native-toast-message";
-import { SystemBars } from "react-native-edge-to-edge";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTasks } from "../../contexts/TasksContext,";
@@ -21,107 +20,111 @@ export default function App() {
   const { colors } = useColors();
   const addTask = () => {
     const trimmed = task.trim();
-    if (trimmed.length > 0) {
-      setTask("");
-      router.push({
-        pathname: "/FocusTime",
-        params: {
-          selectedTask: trimmed,
-          finishedTasks: JSON.stringify(finishedTasks),
-          isNewTask: "true",
-        },
+
+    if (trimmed.length === 0) {
+      Toast.show({
+        type: "error",
+        text1: "Empty task",
+        text2: "Please enter a task name first.",
+        position: "top",
+        visibilityTime: 2000,
       });
+      setTask("");
+      return;
     }
+
+    setTask("");
+
+    router.push({
+      pathname: "/FocusTime",
+      params: {
+        selectedTask: trimmed,
+        isNewTask: "true",
+      },
+    });
   };
 
   return (
     <>
-      <ImageBackground
-        style={styles.background}
-        source={require("../../../assets/tasksBackground.jpg")}
+      <SafeAreaView
+        style={[styles.container, { backgroundColor: colors.background }]}
       >
-        <SafeAreaView
-          style={[styles.container, { backgroundColor: colors.background }]}
-        >
-          <View style={styles.InputContainer}>
-            <TextInput
-              style={styles.Input}
-              mode="outlined"
-              placeholder="what would you like to focus..."
-              value={task}
-              onChangeText={(text) => setTask(text)}
-            />
-            <TouchableOpacity
+        <View style={styles.InputContainer}>
+          <TextInput
+            style={styles.Input}
+            mode="outlined"
+            placeholder="what would you like to focus..."
+            value={task}
+            onChangeText={(text) => setTask(text)}
+          />
+          <TouchableOpacity
+            style={[
+              styles.fabButton,
+              { color: colors.text, borderColor: colors.text },
+            ]}
+            onPress={() => {
+              addTask();
+            }}
+          >
+            <Text
               style={[
-                styles.fabButton,
+                styles.fabText,
                 { color: colors.text, borderColor: colors.text },
               ]}
-              onPress={() => {
-                addTask();
-              }}
             >
-              <Text
-                style={[
-                  styles.fabText,
-                  { color: colors.text, borderColor: colors.text },
-                ]}
-              >
-                +
-              </Text>
-            </TouchableOpacity>
-          </View>
-          <View style={styles.focusedTasks}>
-            <Text style={[styles.focusTitle, { color: colors.text }]}>
-              Things You've focused on
+              +
             </Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.focusedTasks}>
+          <Text style={[styles.focusTitle, { color: colors.text }]}>
+            Things You've focused on
+          </Text>
 
-            <ScrollView
-              style={styles.taskContainer}
-              contentContainerStyle={{
-                display: "flex",
-                alignItems: "flex-start",
-                justifyContent: "center",
-                marginTop: 30,
-                marginLeft: 90,
-              }}
-            >
-              {finishedTasks.map((task, index) => (
-                <Pressable
-                  key={index}
-                  onLongPress={() => {
-                    router.push({
-                      pathname: "/FocusTime",
-                      params: {
-                        selectedTask: task,
-                        isNewTask: "false",
-                      },
-                    });
-                  }}
-                >
-                  <Text style={[styles.taskText, { color: colors.text }]}>
-                    <Ionicons
-                      name="radio-button-on-sharp"
-                      size={18}
-                      color={colors.text}
-                    />{" "}
-                    {task}
-                  </Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
-        </SafeAreaView>
-        <Toast />
-      </ImageBackground>
+          <ScrollView
+            style={styles.taskContainer}
+            contentContainerStyle={{
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "center",
+              marginTop: 30,
+              marginLeft: 90,
+            }}
+          >
+            {finishedTasks.map((task, index) => (
+              <Pressable
+                key={index}
+                onLongPress={() => {
+                  router.push({
+                    pathname: "/FocusTime",
+                    params: {
+                      selectedTask: task,
+                      isNewTask: "false",
+                    },
+                  });
+                }}
+              >
+                <Text style={[styles.taskText, { color: colors.text }]}>
+                  <Ionicons
+                    name="radio-button-on-sharp"
+                    size={18}
+                    color={colors.text}
+                  />{" "}
+                  {task}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+      </SafeAreaView>
     </>
   );
 }
 const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-  },
   container: {
     flex: 1,
+    paddingTop: 70,
+    paddingLeft: 20,
   },
 
   taskText: {

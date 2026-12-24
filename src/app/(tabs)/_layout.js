@@ -4,6 +4,7 @@ import { TasksProvider } from "../../contexts/TasksContext,";
 import ColorProvider from "../../contexts/colorContext";
 import { SystemBars } from "react-native-edge-to-edge";
 import { useColors } from "../../contexts/colorContext";
+import Toast from "react-native-toast-message";
 
 export default function Layout() {
   return (
@@ -73,6 +74,7 @@ const TabNavigator = () => {
           }}
         />
       </Tabs>
+      <Toast />
     </>
   );
 };

@@ -135,7 +135,6 @@ export default function FocusTime() {
           {isRunning ? "Stop" : "Start"}
         </Text>
       </TouchableOpacity>
-      <Toast />
     </SafeAreaView>
   );
 }
